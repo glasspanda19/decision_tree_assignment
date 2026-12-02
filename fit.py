@@ -130,12 +130,17 @@ v1_tn, v1_fp, v1_fn, v1_tp = confusion_matrix(y_test, v1_test_pred).ravel()
 baseline_total = compute_value(baseline_tn, baseline_fp, baseline_fn, baseline_tp)
 v1_total = compute_value(v1_tn, v1_fp, v1_fn, v1_tp)
 
+baseline_per_appointment = baseline_total / 120
+v1_per_appointment = v1_total / 120
+
 print("\nBaseline test value:")
 print(f"total: ${baseline_total:.2f}")
-print(f"per appointment: ${baseline_total / 120:.2f}")
+print(f"per appointment: ${baseline_per_appointment:.2f}")
+print(f"annual impact (5,000 appointments): ${baseline_per_appointment * 5000:.2f}")
 
 print("\nv1 test value:")
 print(f"total: ${v1_total:.2f}")
-print(f"per appointment: ${v1_total / 120:.2f}")
+print(f"per appointment: ${v1_per_appointment:.2f}")
+print(f"annual impact (5,000 appointments): ${v1_per_appointment * 5000:.2f}")
 
 print(f"\nNet improvement of v1 over Baseline: ${v1_total - baseline_total:.2f}")
